@@ -32,10 +32,11 @@ ALLOWED_HOSTS = env.list('DJANGO_ALLOWED_HOSTS', default=['localhost', '127.0.0.
 
 # Origins trusted for unsafe (POST) requests. Required for the submit and
 # subscribe forms to pass CSRF checks when served over HTTPS on the custom
-# domain. Each entry must include the scheme.
+# domain. Each entry must include the scheme. The site is served from www;
+# Cloudflare redirects the bare domain to it before requests reach Django.
 CSRF_TRUSTED_ORIGINS = env.list(
     'DJANGO_CSRF_TRUSTED_ORIGINS',
-    default=['https://aianimalobservatory.com'],
+    default=['https://www.aianimalobservatory.com'],
 )
 
 # Public contact address shown on the Contact page. Set the real address in .env.
